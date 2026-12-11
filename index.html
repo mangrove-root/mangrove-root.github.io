@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mangrove</title>
+  <meta name="description" content="Mangrove: Arch Linux with the mango compositor and a shell written in Quickshell.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-everforest">
+<main>
+
+  <header>
+    <!-- the name in the theme's accent colour: the PNG is a stencil, see .wordmark in style.css -->
+    <div class="wordmark" role="img" aria-label="Mangrove"></div>
+    <p class="lead">
+      Mangrove is Arch Linux with the mango compositor and a shell written in Quickshell.
+      Press <kbd>Super+Space</kbd> and type what you want.
+    </p>
+    <p class="quiet">
+      Beta: 0.1.0-beta.1. It installs and runs, and it will still have rough edges.
+      <a href="#install">Download it</a>, and tell us what breaks.
+    </p>
+  </header>
+
+  <!-- The theme buttons swap the screenshot and recolour the page (script at the bottom). -->
+  <figure class="hero">
+    <img id="shot" src="img/theme-everforest.webp" alt="The Mangrove desktop in Everforest, with the Mangrove menu open" width="1920" height="1080">
+    <figcaption class="themes">
+      <button class="picked" data-theme="everforest">everforest</button>
+      <button data-theme="rose-pine-moon">rosé pine moon</button>
+      <button data-theme="catppuccin-mocha">catppuccin mocha</button>
+      <button data-theme="nord">nord</button>
+      <button data-theme="gruvbox-dark">gruvbox dark</button>
+    </figcaption>
+  </figure>
+
+
+  <section>
+    <h2>What's in it</h2>
+    <dl>
+      <dt>Compositor</dt>
+      <dd>mango 0.18, patched so windows snap into place while you drag them, and so tags
+          stack vertically in the scrolling layout.</dd>
+      <dt>Shell</dt>
+      <dd>Quickshell: the bar, menus, notifications, popups, lock screen and settings app.</dd>
+      <dt>Layouts</dt>
+      <dd>Dwindle and scrolling, the same on every tag. <kbd>Super+M</kbd> switches.</dd>
+      <dt>Themes</dt>
+      <dd>Everforest, Rosé Pine Moon, Catppuccin Mocha, Nord, Gruvbox Dark, Neutral and Black and
+          White, or colours from your wallpaper. Apps, the terminal, the login screen and the boot
+          menu follow.</dd>
+      <dt>Wallpapers</dt>
+      <dd>Pictures, videos, GIFs and web pages. Moving ones pause in fullscreen and on battery,
+          and the installer asks whether you want them.</dd>
+      <dt>Music</dt>
+      <dd>Hover the track in the bar for a full player: cover, seek bar, shuffle, repeat, the
+          player's own volume and a visualizer. Five presets, and every part can be moved,
+          hidden or restyled. Pin it to keep it on the desktop.</dd>
+      <dt>Widgets</dt>
+      <dd>Clocks, calendar, weather, system, network, battery, notes, photos, a greeting, the
+          player and visualizers, on the wallpaper or over your windows.</dd>
+      <dt>Canopy</dt>
+      <dd>Finds and installs themes, wallpapers, icons, cursors, fonts and login screens, with
+          previews, from the KDE Store, your distro's packages, a picked list or any GitHub repo.</dd>
+      <dt>Displays</dt>
+      <dd>Resolution, refresh rate, scale, rotation and where each screen sits, from Settings.
+          A change that leaves a screen black undoes itself.</dd>
+      <dt>Login screen</dt>
+      <dd>Mangrove's own, or SDDM with where_is_my_sddm_theme. Either one wears your theme.</dd>
+      <dt>Snapshots</dt>
+      <dd>On btrfs, one before every update. On UEFI you can boot into them from Limine.</dd>
+      <dt>Drivers</dt>
+      <dd>Picked from your hardware, NVIDIA included.</dd>
+    </dl>
+  </section>
+
+
+  <section>
+    <h2>Search</h2>
+    <p>One box finds apps, open windows, settings, actions and files in your home folder.
+       Maths is worked out as you type: <code>2^16</code>, <code>15% of 380</code>,
+       <code>5 ft to cm</code>.</p>
+    <p>Start with <kbd>!</kbd> and a letter to search one place, or to do something with what
+       you type. <kbd>!</kbd> alone lists them.</p>
+
+    <table class="list">
+      <tr><td><kbd>!w</kbd></td><td>the web</td><td>!w quickshell docs</td></tr>
+      <tr><td><kbd>!y</kbd></td><td>YouTube</td><td>!y mango wm</td></tr>
+      <tr><td><kbd>!g</kbd></td><td>GitHub</td><td>!g mangowm</td></tr>
+      <tr><td><kbd>!a</kbd></td><td>the Arch wiki</td><td>!a snapper</td></tr>
+      <tr><td><kbd>!i</kbd></td><td>install a package</td><td>!i obs-studio</td></tr>
+      <tr><td><kbd>!r</kbd></td><td>remove a package</td><td></td></tr>
+      <tr><td><kbd>!u</kbd></td><td>update the system</td><td></td></tr>
+      <tr><td><kbd>!t</kbd></td><td>run a command in a terminal</td><td>!t htop</td></tr>
+      <tr><td><kbd>!x</kbd></td><td>actions only</td><td>!x lock</td></tr>
+      <tr><td><kbd>!f</kbd></td><td>files only</td><td>!f invoice</td></tr>
+      <tr><td><kbd>!c</kbd></td><td>maths only</td><td></td></tr>
+      <tr><td><kbd>!e</kbd></td><td>emoji</td><td>!e tree</td></tr>
+    </table>
+  </section>
+
+
+  <section>
+    <h2>Music</h2>
+    <p>The track in the bar opens the full player when you hover it, or when you click it if you
+       prefer. It grows out of the bar, and the title slides in when the song changes.</p>
+    <p>Start from a preset (Classic, Album, Vinyl, Minimal or Spectrum), then change anything:
+       the order of the parts and which ones show, a small, big or record-shaped cover that spins
+       while it plays, a blurred cover behind the card, colours taken from the cover, the size of
+       the controls, where the times go, the width, corners and padding.</p>
+    <p>The visualizer draws what's playing with cava, as bars, a mirror, dots, a wave, a line or a
+       ring, with peaks that hold and fall. Dots light up over a faint grid, like a meter. It
+       only runs while you can see it.</p>
+  </section>
+
+
+  <section>
+    <h2>Widgets</h2>
+    <p>Add them from Settings → Widgets: an analog, digital or stacked clock, a calendar, the
+       weather, processor and memory as bars or rings, network speed, battery, a note you can
+       type into, a photo, a greeting, the player and visualizers.</p>
+    <p>Each one has its own background (card, glass or none), opacity, corners, padding, size,
+       colour and font, and sits on the wallpaper or over your windows. Hover one and drag the
+       strip at its top: it snaps to a grid and to the screen's edges and middle.</p>
+  </section>
+
+
+  <section>
+    <h2>Canopy</h2>
+    <p><kbd>Super+Shift+C</kbd> opens a store for the look of your desktop: Mangrove themes,
+       wallpaper packs, icon themes, cursors, fonts and SDDM themes. Fonts show a sample before
+       you install them. Paste a GitHub link and Canopy works out what the repo holds.</p>
+    <p>It keeps a list of what it installed, so the Installed tab can update or remove each
+       one. Installs go to your home folder, or for everyone if you switch that in Settings.</p>
+  </section>
+
+
+  <section>
+    <h2>Screenshots</h2>
+    <div class="gallery">
+      <figure>
+        <a href="img/launcher.webp"><img src="img/launcher-crop.webp" alt="The search box" width="960" height="600" loading="lazy"></a>
+        <figcaption>Search</figcaption>
+      </figure>
+      <figure>
+        <a href="img/settings.webp"><img src="img/settings-crop.webp" alt="The settings app" width="1200" height="750" loading="lazy"></a>
+        <figcaption>Settings</figcaption>
+      </figure>
+      <figure>
+        <a href="img/notifications.webp"><img src="img/notifications-crop.webp" alt="The notification centre" width="960" height="600" loading="lazy"></a>
+        <figcaption>Notifications</figcaption>
+      </figure>
+      <figure>
+        <a href="img/player.webp"><img src="img/player-crop.webp" alt="The music player under the bar, with clock, calendar, weather, system and visualizer widgets" width="960" height="600" loading="lazy"></a>
+        <figcaption>Player and widgets</figcaption>
+      </figure>
+      <figure>
+        <a href="img/canopy.webp"><img src="img/canopy-crop.webp" alt="Canopy showing font samples" width="1200" height="750" loading="lazy"></a>
+        <figcaption>Canopy</figcaption>
+      </figure>
+      <figure>
+        <a href="img/switcher.webp"><img src="img/switcher-crop.webp" alt="The window switcher" width="960" height="600" loading="lazy"></a>
+        <figcaption>Window switcher</figcaption>
+      </figure>
+    </div>
+  </section>
+
+
+  <section>
+    <h2>Keys</h2>
+    <p class="quiet"><kbd>Super+-</kbd> lists every one on the desktop.</p>
+    <table class="list keys">
+      <tr><td><kbd>Super+Space</kbd></td><td>search</td></tr>
+      <tr><td><kbd>Super+T</kbd></td><td>terminal</td></tr>
+      <tr><td><kbd>Super+B</kbd></td><td>browser</td></tr>
+      <tr><td><kbd>Super+Q</kbd></td><td>close a window</td></tr>
+      <tr><td><kbd>Super+H J K L</kbd></td><td>move focus</td></tr>
+      <tr><td><kbd>Super+M</kbd></td><td>dwindle or scrolling</td></tr>
+      <tr><td><kbd>Super+F</kbd></td><td>fullscreen</td></tr>
+      <tr><td><kbd>Super+1 … 9</kbd></td><td>go to a tag</td></tr>
+      <tr><td><kbd>Super+S</kbd></td><td>quick settings</td></tr>
+      <tr><td><kbd>Super+I</kbd></td><td>settings</td></tr>
+      <tr><td><kbd>Super+Shift+T</kbd></td><td>change theme</td></tr>
+      <tr><td><kbd>Super+Shift+C</kbd></td><td>Canopy: get themes, icons, fonts</td></tr>
+      <tr><td><kbd>Super+Esc</kbd></td><td>lock, log out, shut down</td></tr>
+    </table>
+  </section>
+
+
+  <section id="install">
+    <h2>Install</h2>
+    <p><a href="https://github.com/mangrove-root/mangrove-installer/releases/latest">Download
+       mangrove-install.run</a> from the latest release. It's one file: run it from a terminal.</p>
+    <p>On a new machine, boot the Arch Linux ISO, get online and run the installer. It asks for
+       your keyboard, disk, filesystem and user, then installs Arch and Mangrove. Nothing is
+       erased until you type <code>erase</code>.</p>
+    <p>On Arch or CachyOS you already have, the same file installs only the desktop and backs
+       up your config first. <code>--uninstall</code> puts it back.</p>
+    <pre>bash mangrove-install.run</pre>
+    <p>It asks which login screen you want: Mangrove's own, SDDM, or the one you already have,
+       which it keeps by default. It also asks whether to fetch the curated wallpapers for every
+       theme: Mangrove ships only the ones it may share.</p>
+    <p>This beta is tested on Arch and CachyOS. Fedora and openSUSE Tumbleweed use the same
+       file but are untested so far. Debian and Ubuntu have no mango package, so they aren't
+       supported.</p>
+    <p class="quiet">64-bit PC, UEFI or BIOS, 20 GB of disk, internet.</p>
+
+    <h3>Feedback</h3>
+    <p>On the desktop, open the launcher and type <em>feedback</em>, or go to Settings → About.
+       It opens a filled-in issue with a report of your system that you can look over first;
+       your names and addresses are taken out. Or
+       <a href="https://github.com/mangrove-root/mangrove/issues">file one directly</a>.</p>
+
+    <h3>Not done yet</h3>
+    <ul>
+      <li>There's no Mangrove ISO; you start from the regular Arch ISO.</li>
+      <li>Boot-menu snapshots need UEFI and btrfs.</li>
+      <li>The first boot takes a few minutes longer while Limine's snapshot tools are built.</li>
+      <li>Older NVIDIA cards get the legacy driver from the AUR.</li>
+      <li>Catppuccin, Nord, Gruvbox and Everforest fetch their wallpapers from where they were found,
+          for your own use: none are licensed to ship.</li>
+      <li>English only.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>
+    Source: <a href="https://github.com/mangrove-root/mangrove">mangrove</a> (the desktop) and
+    <a href="https://github.com/mangrove-root/mangrove-installer">mangrove-installer</a>, GPL-3.0.
+    Built on <a href="https://archlinux.org">Arch Linux</a>, <a href="https://github.com/mangowm/mango">mango</a>
+    and <a href="https://quickshell.org">Quickshell</a>; not affiliated with Arch Linux.
+  </p>
+  <p>
+    Wallpapers: "River" by single_celled_photography, CC BY-SA 4.0; the Catppuccin cat by
+    daylinmorgan, MIT. Font: Monaspace Neon by GitHub, OFL.
+  </p>
+</footer>
+
+<script>
+  // Theme buttons: show that theme's screenshot and recolour the page (its block in style.css).
+  const shot = document.getElementById("shot");
+  const buttons = document.querySelectorAll(".themes button");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      document.body.className = "theme-" + button.dataset.theme;
+      shot.src = "img/theme-" + button.dataset.theme + ".webp";
+      shot.alt = "The Mangrove desktop in " + button.textContent;
+      for (const other of buttons) other.classList.toggle("picked", other === button);
+    });
+  }
+</script>
+</body>
+</html>

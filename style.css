@@ -1,0 +1,321 @@
+/* ==========================================================
+   Mangrove website styles
+
+   The colours come from the theme picked under the screenshot:
+   each theme is one block below (.theme-nord and so on), and the
+   rest of the file only uses those names.
+   ========================================================== */
+
+
+/* ---------- The five themes, the same palettes the desktop uses ---------- */
+
+.theme-rose-pine-moon {
+  --background: #1d1b2c;
+  --panel: #232136;
+  --panel-light: #2a273f;
+  --border: #44415a;
+  --text: #e0def4;
+  --text-dim: #9a97b5;
+  --accent: #c4a7e7;
+  --accent-hover: #d0b9ec;
+  --on-accent: #232136;
+}
+
+.theme-catppuccin-mocha {
+  --background: #191926;
+  --panel: #1e1e2e;
+  --panel-light: #181825;
+  --border: #45475a;
+  --text: #cdd6f4;
+  --text-dim: #a6adc8;
+  --accent: #cba6f7;
+  --accent-hover: #d5b8f9;
+  --on-accent: #1e1e2e;
+}
+
+.theme-nord {
+  --background: #262b35;
+  --panel: #2e3440;
+  --panel-light: #3b4252;
+  --border: #4c566a;
+  --text: #eceff4;
+  --text-dim: #a5afc0;
+  --accent: #88c0d0;
+  --accent-hover: #a0cdd9;
+  --on-accent: #2e3440;
+}
+
+.theme-gruvbox-dark {
+  --background: #212121;
+  --panel: #282828;
+  --panel-light: #1d2021;
+  --border: #504945;
+  --text: #ebdbb2;
+  --text-dim: #ae9f88;
+  --accent: #fe8019;
+  --accent-hover: #fe9947;
+  --on-accent: #282828;
+}
+
+.theme-everforest {
+  --background: #252c31;
+  --panel: #2d353b;
+  --panel-light: #343f44;
+  --border: #475258;
+  --text: #d3c6aa;
+  --text-dim: #a4afa6;
+  --accent: #a7c080;
+  --accent-hover: #b9cd99;
+  --on-accent: #2d353b;
+}
+
+
+
+/* ---------- Fonts ---------- */
+
+/* Monaspace Neon, the desktop's own font (SIL Open Font Licence, fonts/OFL.txt) */
+@font-face {
+  font-family: "Monaspace Neon";
+  src: url("fonts/MonaspaceNeon-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Monaspace Neon";
+  src: url("fonts/MonaspaceNeon-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --mono: "Monaspace Neon", ui-monospace, monospace;
+}
+
+
+/* ---------- Page ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;   /* body text: whatever your system uses */
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+main,
+footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* keys and code: the desktop's font, on a faint patch */
+kbd,
+code,
+pre {
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+
+kbd {
+  padding: 1px 5px;
+  background: var(--panel-light);
+  white-space: nowrap;
+}
+
+pre {
+  margin: 16px 0;
+  padding: 12px 16px;
+  overflow-x: auto;
+  background: var(--panel-light);
+}
+
+.quiet {
+  color: var(--text-dim);
+}
+
+
+/* ---------- Top ---------- */
+
+header {
+  padding-top: 96px;
+}
+
+/* the white PNG as a stencil, so the name takes the accent colour of the theme you pick */
+.wordmark {
+  width: 300px;
+  max-width: 70%;
+  aspect-ratio: 1441 / 263;
+  margin-bottom: 28px;
+  background: var(--accent);
+  -webkit-mask: var(--wordmark) center / contain no-repeat;
+  mask: var(--wordmark) center / contain no-repeat;
+  --wordmark: url("data:image/png;base64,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");
+}
+
+.lead {
+  margin: 0 0 12px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+header .quiet {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* the big screenshot: the page's one border, in the accent like a focused window */
+.hero {
+  margin: 48px 0 0;
+}
+
+.hero img {
+  border: 2px solid var(--accent);
+}
+
+/* the theme buttons: plain words, the picked one underlined */
+.themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 10px;
+}
+
+.themes button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font: 13px var(--mono);
+  cursor: pointer;
+}
+
+.themes button:hover,
+.themes button.picked {
+  color: var(--text);
+}
+
+.themes button.picked {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+
+/* ---------- Sections ---------- */
+
+section {
+  padding-top: 88px;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-family: var(--mono);
+  font-size: 20px;
+}
+
+h3 {
+  margin: 40px 0 8px;
+  font-size: 16px;
+}
+
+/* "What's in it": a name on the left, what it is on the right */
+dl {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px 20px;
+  margin: 0;
+}
+
+dt {
+  color: var(--text-dim);
+}
+
+dd {
+  margin: 0;
+}
+
+/* the bang and key lists: no lines, just a column for the key */
+.list {
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+.list td {
+  padding: 4px 24px 4px 0;
+  vertical-align: top;
+}
+
+/* the bang examples, quieter than what each one does */
+.list td:nth-child(3) {
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.keys td:first-child {
+  min-width: 150px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 20px;
+}
+
+figure {
+  margin: 0;
+}
+
+.gallery figcaption {
+  margin-top: 8px;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+ul {
+  padding-left: 18px;
+}
+
+li {
+  margin-bottom: 4px;
+}
+
+
+/* ---------- Bottom ---------- */
+
+footer {
+  margin-top: 112px;
+  padding-bottom: 48px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 600px) {
+  header { padding-top: 56px; }
+  .lead { font-size: 18px; }
+  dl { grid-template-columns: 1fr; gap: 2px; }
+  dd { margin-bottom: 12px; }
+  .gallery { grid-template-columns: 1fr; }
+  .list td:nth-child(3) { display: none; }   /* no room for the examples */
+}
