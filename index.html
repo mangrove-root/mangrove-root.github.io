@@ -7,7 +7,7 @@
   <meta name="description" content="Mangrove: Arch Linux with the mango compositor and a shell written in Quickshell.">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="theme-everforest">
+<body class="theme-rose-pine-moon">
 <main>
 
   <header>
@@ -25,10 +25,10 @@
 
   <!-- The theme buttons swap the screenshot and recolour the page (script at the bottom). -->
   <figure class="hero">
-    <img id="shot" src="img/theme-everforest.webp" alt="The Mangrove desktop in Everforest, with the Mangrove menu open" width="1920" height="1080">
+    <img id="shot" src="img/theme-rose-pine-moon.webp" alt="The Mangrove desktop in Rosé Pine Moon, with the Mangrove menu open" width="1920" height="1080">
     <figcaption class="themes">
-      <button class="picked" data-theme="everforest">everforest</button>
-      <button data-theme="rose-pine-moon">rosé pine moon</button>
+      <button class="picked" data-theme="rose-pine-moon">rosé pine moon</button>
+      <button data-theme="everforest">everforest</button>
       <button data-theme="catppuccin-mocha">catppuccin mocha</button>
       <button data-theme="nord">nord</button>
       <button data-theme="gruvbox-dark">gruvbox dark</button>
@@ -40,16 +40,17 @@
     <h2>What's in it</h2>
     <dl>
       <dt>Compositor</dt>
-      <dd>mango 0.18, patched so windows snap into place while you drag them, and so tags
+      <dd>mango 0.19, patched so windows snap into place while you drag them, and so tags
           stack vertically in the scrolling layout.</dd>
       <dt>Shell</dt>
       <dd>Quickshell: the bar, menus, notifications, popups, lock screen and settings app.</dd>
       <dt>Layouts</dt>
       <dd>Dwindle and scrolling, the same on every tag. <kbd>Super+M</kbd> switches.</dd>
       <dt>Themes</dt>
-      <dd>Everforest, Rosé Pine Moon, Catppuccin Mocha, Nord, Gruvbox Dark, Neutral and Black and
-          White, or colours from your wallpaper. Apps, the terminal, the login screen and the boot
-          menu follow.</dd>
+      <dd>Rosé Pine Moon (the default), Neutral and Black and White come with their wallpapers.
+          Catppuccin Mocha, Nord, Gruvbox Dark and Everforest fetch theirs the first time you pick
+          them, or all at once during the install. Or take the colours from your wallpaper. Apps,
+          the terminal, the login screen and the boot menu follow.</dd>
       <dt>Wallpapers</dt>
       <dd>Pictures, videos, GIFs and web pages. Moving ones pause in fullscreen and on battery,
           and the installer asks whether you want them.</dd>
@@ -72,6 +73,17 @@
       <dd>On btrfs, one before every update. On UEFI you can boot into them from Limine.</dd>
       <dt>Drivers</dt>
       <dd>Picked from your hardware, NVIDIA included.</dd>
+      <dt>Keeps working</dt>
+      <dd>When mango updates and renames its settings, your config is fixed before it starts:
+          old names are translated, missing files come back, and a line mango rejects is turned
+          off with a note instead of breaking your session. Settings → About puts any part back
+          to the defaults.</dd>
+      <dt>First login</dt>
+      <dd>A welcome screen picks a look with you, shows the keys that matter and where to go
+          next.</dd>
+      <dt>Feedback</dt>
+      <dd>Type <em>feedback</em> in search: it writes a report of your system, with your names
+          and addresses taken out, and opens a filled-in issue you can read before sending.</dd>
     </dl>
   </section>
 
