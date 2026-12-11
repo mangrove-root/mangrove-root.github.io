@@ -151,6 +151,29 @@ pre {
   color: var(--text-dim);
 }
 
+/* a command with a copy button on its right */
+.copy {
+  display: flex;
+  align-items: stretch;
+  margin: 16px 0;
+}
+
+.copy pre {
+  flex: 1;
+  margin: 0;
+}
+
+.copy button {
+  padding: 0 14px;
+  border: 0;
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 0.85em;
+  color: var(--on-accent);
+  background: var(--accent);
+  cursor: pointer;
+}
+
 
 /* ---------- Top ---------- */
 
@@ -318,4 +341,7 @@ footer {
   dd { margin-bottom: 12px; }
   .gallery { grid-template-columns: 1fr; }
   .list td:nth-child(3) { display: none; }   /* no room for the examples */
+}
+.copy button:hover {
+  background: var(--accent-hover);
 }

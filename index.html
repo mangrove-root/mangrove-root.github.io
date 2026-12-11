@@ -202,14 +202,20 @@
 
   <section id="install">
     <h2>Install</h2>
-    <p><a href="https://github.com/mangrove-root/mangrove-installer/releases/latest">Download
-       mangrove-install.run</a> from the latest release. It's one file: run it from a terminal.</p>
+    <p>Paste this in a terminal. It downloads the newest installer and runs it:</p>
+    <div class="copy">
+      <pre id="oneliner">curl -fsSL https://mangrove-root.github.io/install.sh | sh</pre>
+      <button type="button" data-copy="oneliner">copy</button>
+    </div>
+    <p class="quiet">Or <a href="https://github.com/mangrove-root/mangrove-installer/releases">download
+       mangrove-install.run</a> and run <code>bash mangrove-install.run</code>; read
+       <a href="install.sh">install.sh</a> first if you like. Options go after
+       <code>sh -s --</code>, for example <code>| sh -s -- --greeter sddm</code>.</p>
     <p>On a new machine, boot the Arch Linux ISO, get online and run the installer. It asks for
        your keyboard, disk, filesystem and user, then installs Arch and Mangrove. Nothing is
        erased until you type <code>erase</code>.</p>
     <p>On Arch or CachyOS you already have, the same file installs only the desktop and backs
        up your config first. <code>--uninstall</code> puts it back.</p>
-    <pre>bash mangrove-install.run</pre>
     <p>It asks which login screen you want: Mangrove's own, SDDM, or the one you already have,
        which it keeps by default. It also asks whether to fetch the curated wallpapers for every
        theme: Mangrove ships only the ones it may share.</p>
@@ -252,6 +258,16 @@
 </footer>
 
 <script>
+  // copy buttons: put the command next to them on the clipboard
+  for (const button of document.querySelectorAll("button[data-copy]")) {
+    button.addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent).then(() => {
+        button.textContent = "copied";
+        setTimeout(() => (button.textContent = "copy"), 1500);
+      });
+    });
+  }
+
   // Theme buttons: show that theme's screenshot and recolour the page (its block in style.css).
   const shot = document.getElementById("shot");
   const buttons = document.querySelectorAll(".themes button");
