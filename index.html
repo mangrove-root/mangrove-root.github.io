@@ -6,6 +6,8 @@
   <title>Mangrove</title>
   <meta name="description" content="Mangrove: Arch Linux with the mango compositor and a shell written in Quickshell.">
   <link rel="stylesheet" href="style.css">
+<!-- visitor counts with GoatCounter: no cookies, nothing personal kept; stats at https://mangrove.goatcounter.com -->
+<script data-goatcounter="https://mangrove.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="theme-rose-pine-moon">
 <main>
@@ -207,7 +209,7 @@
       <pre id="oneliner">curl -fsSL https://mangrove-root.github.io/install.sh | sh</pre>
       <button type="button" data-copy="oneliner">copy</button>
     </div>
-    <p class="quiet">Or <a href="https://github.com/mangrove-root/mangrove-installer/releases">download
+    <p class="quiet">Or <a href="https://github.com/mangrove-root/mangrove-installer/releases" data-goatcounter-click="download-release">download
        mangrove-install.run</a> and run <code>bash mangrove-install.run</code>; read
        <a href="install.sh">install.sh</a> first if you like. Options go after
        <code>sh -s --</code>, for example <code>| sh -s -- --greeter sddm</code>.</p>
@@ -255,6 +257,10 @@
     Wallpapers: "River" by single_celled_photography, CC BY-SA 4.0; the Catppuccin cat by
     daylinmorgan, MIT. Font: Monaspace Neon by GitHub, OFL.
   </p>
+  <p>
+    Visits are counted with <a href="https://www.goatcounter.com">GoatCounter</a>: no cookies,
+    and nothing that identifies you is kept.
+  </p>
 </footer>
 
 <script>
@@ -263,6 +269,8 @@
     button.addEventListener("click", () => {
       navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent).then(() => {
         button.textContent = "copied";
+        // counted as an event: how many copied the install command
+        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "copy-" + button.dataset.copy, title: "Copied the install command", event: true });
         setTimeout(() => (button.textContent = "copy"), 1500);
       });
     });
