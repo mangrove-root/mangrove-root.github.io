@@ -216,6 +216,10 @@
        every update. If an update breaks something, restart and pick the snapshot from before it
        in the boot menu (UEFI with Limine), then roll back:</p>
     <pre>sudo snapper rollback</pre>
+    <p>Mangrove itself updates apart from the system: a notification says when a new version is
+       out, and Settings → About → Update Mangrove (or <code>mangrove-update</code> in a terminal)
+       installs it, keeping your settings and wallpapers. See
+       <a href="install.html#update">Updating</a>.</p>
     <p>Mango is patched for Mangrove's animations. When mango updates, the patches are built again
        in the background; until then the plain mango runs.</p>
   </section>
@@ -277,8 +281,7 @@
 </main>
 
 <footer>
-  <p>Mangrove is GPL-3.0; not affiliated with Arch Linux. Visits are counted with
-     <a href="https://www.goatcounter.com">GoatCounter</a>: no cookies, and nothing that identifies you is kept.</p>
+  <p>Mangrove is GPL-3.0; not affiliated with Arch Linux.</p>
 </footer>
 <script src="site.js"></script>
 </body>

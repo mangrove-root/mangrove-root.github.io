@@ -27,6 +27,7 @@
     <li><a href="#existing">On Arch you already have</a></li>
     <li><a href="#options">Options</a></li>
     <li><a href="#first">The first login</a></li>
+    <li><a href="#update">Updating</a></li>
     <li><a href="#uninstall">Uninstalling</a></li>
     <li><a href="#trouble">When something goes wrong</a></li>
     <li><a href="#other">Fedora and openSUSE</a></li>
@@ -138,6 +139,21 @@
     <p>More in the <a href="docs.html">docs</a>.</p>
   </section>
 
+  <section id="update">
+    <h2>Updating</h2>
+    <p>When a new version is out, Mangrove shows a notification (it looks once a day). Update from
+       Settings → About → Update Mangrove, by typing "Update Mangrove" in search, or in a terminal:</p>
+    <pre>mangrove-update</pre>
+    <p>It downloads the newest installer and runs it with <code>--update</code>: new packages,
+       then the shell's own files. Your settings, widgets, wallpapers, Canopy installs and your
+       mango, kitty and fastfetch config stay as they are; the old shell is kept in
+       <code>~/.local/state/mangrove/backups</code>. The shell restarts by itself; log out and in
+       to get mango's new patches. What changed is in <code>~/.config/quickshell/mangrove/CHANGELOG.md</code>.</p>
+    <p>Before 0.1.0-beta.2 there was no <code>mangrove-update</code>. To update from beta 1, run:</p>
+    <pre>curl -fsSL https://mangrove-root.github.io/install.sh | sh -s -- --update</pre>
+    <p>System packages update the usual way: <code>!u</code> in search, or the Update menu.</p>
+  </section>
+
   <section id="uninstall">
     <h2>Uninstalling</h2>
     <pre>curl -fsSL https://mangrove-root.github.io/install.sh | sh -s -- --uninstall</pre>
@@ -201,8 +217,7 @@ sudo reboot</pre>
 </main>
 
 <footer>
-  <p>Mangrove is GPL-3.0; not affiliated with Arch Linux. Visits are counted with
-     <a href="https://www.goatcounter.com">GoatCounter</a>: no cookies, and nothing that identifies you is kept.</p>
+  <p>Mangrove is GPL-3.0; not affiliated with Arch Linux.</p>
 </footer>
 <script src="site.js"></script>
 </body>

@@ -6,7 +6,6 @@
   <title>Mangrove</title>
   <meta name="description" content="Mangrove: Arch Linux with the mango compositor and a shell written in Quickshell.">
   <link rel="stylesheet" href="style.css">
-<!-- visitor counts with GoatCounter: no cookies, nothing personal kept; stats at https://mangrove.goatcounter.com -->
 <script data-goatcounter="https://mangrove.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="theme-rose-pine-moon">
@@ -26,7 +25,7 @@
       Press <kbd>Super+Space</kbd> and type what you want.
     </p>
     <p class="quiet">
-      Beta: 0.1.0-beta.1. It installs and runs, and it will still have rough edges.
+      Beta: 0.1.0-beta.2. It installs and runs, and it will still have rough edges.
       <a href="#install">Download it</a>, and tell us what breaks.
     </p>
     <div class="copy">
@@ -237,6 +236,13 @@
        mangrove-install.run</a> and run <code>bash mangrove-install.run</code>; read
        <a href="install.sh">install.sh</a> first if you like. Options go after
        <code>sh -s --</code>, for example <code>| sh -s -- --greeter sddm</code>.</p>
+    <p><strong>Already have it?</strong> Update from Settings → About → Update Mangrove, from
+       search ("Update Mangrove"), or in a terminal. Mangrove tells you when a new version is out.
+       Your settings, wallpapers and config stay.</p>
+    <div class="copy">
+      <pre id="oneliner-update">mangrove-update</pre>
+      <button type="button" data-copy="oneliner-update">copy</button>
+    </div>
     <p>On a new machine, boot the Arch Linux ISO, get online and run the installer. It asks for
        your keyboard, disk, filesystem and user, then installs Arch and Mangrove. Nothing is
        erased until you type <code>erase</code>.</p>
@@ -284,10 +290,6 @@
     Wallpapers in the screenshots: "River" by single_celled_photography, CC BY-SA 4.0; photos by
     the National Park Service and Ansel Adams's for it, public domain. Font: Monaspace Neon by
     GitHub, OFL.
-  </p>
-  <p>
-    Visits are counted with <a href="https://www.goatcounter.com">GoatCounter</a>: no cookies,
-    and nothing that identifies you is kept.
   </p>
 </footer>
 
