@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mangrove docs</title>
+<meta name="description" content="How to use Mangrove: keys, search, themes, wallpapers, widgets, the music player, Canopy, settings, updates and fixing things.">
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://mangrove.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="theme-rose-pine-moon">
+<main>
+  <nav class="topnav">
+    <a class="home" href="./">mangrove</a>
+    <a href="install.html">install</a>
+    <a href="docs.html" aria-current="page">docs</a>
+    <a href="https://github.com/mangrove-root/mangrove/issues">feedback</a>
+  </nav>
+
+  <h1>Using Mangrove</h1>
+  <p class="lead">Everything starts from <kbd>Super</kbd>. Press <kbd>Super+Space</kbd> and type what
+     you want; <kbd>Super+-</kbd> lists every key on the desktop.</p>
+  <p class="quiet">New here? <a href="install.html">Install it</a> first. Something wrong? See
+     <a href="#fixing">fixing things</a>.</p>
+
+  <ul class="toc">
+    <li><a href="#basics">The basics</a></li>
+    <li><a href="#windows">Windows and tags</a></li>
+    <li><a href="#search">Search</a></li>
+    <li><a href="#menus">Menus and the bar</a></li>
+    <li><a href="#themes">Themes</a></li>
+    <li><a href="#wallpapers">Wallpapers</a></li>
+    <li><a href="#widgets">Widgets</a></li>
+    <li><a href="#music">The music player</a></li>
+    <li><a href="#canopy">Canopy</a></li>
+    <li><a href="#settings">Settings</a></li>
+    <li><a href="#displays">Displays</a></li>
+    <li><a href="#updates">Updates and snapshots</a></li>
+    <li><a href="#config">Your own config</a></li>
+    <li><a href="#fixing">Fixing things</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ul>
+
+  <section id="basics">
+    <h2>The basics</h2>
+    <table class="list keys">
+      <tr><td><kbd>Super+Space</kbd></td><td>search: apps, windows, settings, actions, files, maths</td></tr>
+      <tr><td><kbd>Super+T</kbd> or <kbd>Super+Enter</kbd></td><td>terminal (kitty)</td></tr>
+      <tr><td><kbd>Super+B</kbd></td><td>browser</td></tr>
+      <tr><td><kbd>Super+E</kbd></td><td>files</td></tr>
+      <tr><td><kbd>Super+Q</kbd></td><td>close the window</td></tr>
+      <tr><td><kbd>Super+I</kbd></td><td>settings</td></tr>
+      <tr><td><kbd>Super+S</kbd></td><td>quick settings: Wi-Fi, Bluetooth, sound, brightness</td></tr>
+      <tr><td><kbd>Super+N</kbd></td><td>notifications</td></tr>
+      <tr><td><kbd>Super+Shift+L</kbd></td><td>lock</td></tr>
+      <tr><td><kbd>Super+Esc</kbd></td><td>lock, log out, restart, shut down</td></tr>
+      <tr><td><kbd>Super+Alt+Space</kbd></td><td>the Mangrove menu: everything, sorted</td></tr>
+      <tr><td><kbd>Super+-</kbd></td><td>every key, searchable</td></tr>
+    </table>
+  </section>
+
+  <section id="windows">
+    <h2>Windows and tags</h2>
+    <p>mango tiles windows for you. There are two layouts, the same on every tag:
+       <strong>dwindle</strong>, which splits the screen for each new window, and
+       <strong>scrolling</strong>, where windows sit in a row you scroll through.
+       <kbd>Super+M</kbd> switches between them.</p>
+    <table class="list keys">
+      <tr><td><kbd>Super+H J K L</kbd> or arrows</td><td>move focus</td></tr>
+      <tr><td><kbd>Super+Shift+H J K L</kbd></td><td>move the window</td></tr>
+      <tr><td><kbd>Super+Ctrl+Shift+arrows</kbd></td><td>resize</td></tr>
+      <tr><td><kbd>Super+F</kbd></td><td>fullscreen</td></tr>
+      <tr><td><kbd>Super+Shift+F</kbd></td><td>float or tile the window</td></tr>
+      <tr><td><kbd>Super+R</kbd></td><td>cycle the window's width</td></tr>
+      <tr><td><kbd>Super+O</kbd></td><td>overview of every window</td></tr>
+      <tr><td><kbd>Super+X</kbd> / <kbd>Super+Shift+X</kbd></td><td>minimize / bring back</td></tr>
+      <tr><td><kbd>Super+Z</kbd></td><td>scratchpad</td></tr>
+      <tr><td><kbd>Alt+Tab</kbd> / <kbd>Super+Tab</kbd></td><td>switch windows on this tag / on all</td></tr>
+      <tr><td><kbd>Super+1 … 9</kbd></td><td>go to a tag</td></tr>
+      <tr><td><kbd>Super+Shift+1 … 9</kbd></td><td>send the window to a tag</td></tr>
+      <tr><td><kbd>Super+Ctrl+Left/Right</kbd></td><td>the tag next to this one</td></tr>
+    </table>
+    <p>Drag a window with <kbd>Super</kbd> held to move it: it snaps into place, and the spot it
+       will land in lights up. With several screens, each has its own bar and tags, and menus open
+       on the one you're using.</p>
+  </section>
+
+  <section id="search">
+    <h2>Search</h2>
+    <p>Type to find apps, open windows, settings, actions and files in your home folder. Maths is
+       worked out as you type: <code>2^16</code>, <code>15% of 380</code>, <code>5 ft to cm</code>.</p>
+    <p>Start with <kbd>!</kbd> and a letter to search one place; <kbd>!</kbd> alone lists them.</p>
+    <table class="list">
+      <tr><td><kbd>!w</kbd></td><td>the web</td><td>!w quickshell docs</td></tr>
+      <tr><td><kbd>!y</kbd></td><td>YouTube</td><td>!y mango wm</td></tr>
+      <tr><td><kbd>!g</kbd></td><td>GitHub</td><td>!g mangowm</td></tr>
+      <tr><td><kbd>!a</kbd></td><td>the Arch wiki</td><td>!a snapper</td></tr>
+      <tr><td><kbd>!i</kbd></td><td>install a package</td><td>!i obs-studio</td></tr>
+      <tr><td><kbd>!r</kbd></td><td>remove a package</td><td></td></tr>
+      <tr><td><kbd>!u</kbd></td><td>update the system</td><td></td></tr>
+      <tr><td><kbd>!t</kbd></td><td>run a command in a terminal</td><td>!t htop</td></tr>
+      <tr><td><kbd>!x</kbd></td><td>actions only</td><td>!x lock</td></tr>
+      <tr><td><kbd>!f</kbd></td><td>files only</td><td>!f invoice</td></tr>
+      <tr><td><kbd>!c</kbd></td><td>maths only</td><td></td></tr>
+      <tr><td><kbd>!e</kbd></td><td>emoji</td><td>!e tree</td></tr>
+    </table>
+    <p>Your own entries (a command, a script, a website) go in Settings → Apps → Your shortcuts.</p>
+  </section>
+
+  <section id="menus">
+    <h2>Menus and the bar</h2>
+    <p>Each part of the bar opens its menu when you click it, and most have a key:</p>
+    <table class="list keys">
+      <tr><td><kbd>Super+W</kbd></td><td>Wi-Fi</td></tr>
+      <tr><td><kbd>Super+Shift+B</kbd></td><td>Bluetooth</td></tr>
+      <tr><td><kbd>Super+A</kbd></td><td>sound: outputs, inputs and each app's volume</td></tr>
+      <tr><td><kbd>Super+D</kbd></td><td>display: scale and how screens are arranged</td></tr>
+      <tr><td><kbd>Super+V</kbd></td><td>clipboard history</td></tr>
+      <tr><td><kbd>Super+.</kbd></td><td>emoji</td></tr>
+      <tr><td><kbd>Super+C</kbd></td><td>calculator</td></tr>
+      <tr><td><kbd>Print</kbd> / <kbd>Super+Shift+S</kbd></td><td>screenshot an area / the screenshot menu</td></tr>
+      <tr><td><kbd>Super+Shift+I</kbd></td><td>install apps</td></tr>
+    </table>
+    <p>Menus use the keyboard: arrows or <kbd>J</kbd>/<kbd>K</kbd> to move, <kbd>Enter</kbd> to pick,
+       <kbd>Esc</kbd> to go back. The bar's look, and what it shows on each screen, is in
+       Settings → Bar.</p>
+  </section>
+
+  <section id="themes">
+    <h2>Themes</h2>
+    <p><kbd>Super+Shift+T</kbd> switches the theme, or Settings → Appearance. A theme recolours
+       everything at once: the bar and menus, GTK and Qt apps, the terminal, the login screen and
+       the boot menu.</p>
+    <ul>
+      <li><strong>Rosé Pine Moon</strong> (the default), <strong>Neutral</strong> and
+          <strong>Black and White</strong> come with their wallpapers.</li>
+      <li><strong>Catppuccin Mocha</strong>, <strong>Nord</strong>, <strong>Gruvbox Dark</strong>
+          and <strong>Everforest</strong> fetch theirs the first time you pick them: they're
+          greyed out until then. Their wallpapers are for your own use; Mangrove can't ship them.</li>
+      <li><strong>From your wallpaper</strong> (Settings → Appearance) takes the colours from the
+          picture you're using, and follows it when it changes.</li>
+    </ul>
+    <p>More themes are in <a href="#canopy">Canopy</a>.</p>
+  </section>
+
+  <section id="wallpapers">
+    <h2>Wallpapers</h2>
+    <p><kbd>Super+Shift+W</kbd> opens the wallpaper switcher. Each theme shows its own; your own
+       and downloaded ones show under every theme. Each screen can have its own.</p>
+    <p><strong>Adding your own:</strong> Settings → Appearance → Wallpapers: pick files, paste a
+       path or a link, or drop files on the grid.</p>
+    <p><strong>Moving wallpapers:</strong> videos (<code>.mp4</code>, <code>.webm</code>), GIFs and
+       web pages (an <code>.html</code> file, or a folder with an <code>index.html</code>). They
+       can pause when an app is fullscreen, on battery or behind windows (Settings → Appearance),
+       and the lock and login screens use a
+       still from them. Canopy's Moving tab finds more. If they only show as a still, the
+       installer left out what they need: run it again with <code>--live-wallpapers</code>.</p>
+  </section>
+
+  <section id="widgets">
+    <h2>Widgets</h2>
+    <p>Settings → Widgets adds them to the desktop: clocks, a calendar, the weather, processor and
+       memory, network speed, battery, a note, a photo, a greeting, the music player and
+       visualizers.</p>
+    <p>Hover a widget and drag the strip at its top to move it: it snaps to a grid and to the
+       screen's edges and middle. Each one has its own background, opacity, corners, size, colour
+       and font, and can sit on the wallpaper or over your windows.</p>
+  </section>
+
+  <section id="music">
+    <h2>The music player</h2>
+    <p>When something plays, its title shows in the bar. Hover it (or click, if you prefer that in
+       Settings → Music player) for the full player: cover, seek bar, shuffle, repeat, the
+       player's own volume and a visualizer. It works with any player that supports MPRIS:
+       Spotify, browsers, mpv and most others.</p>
+    <p>Settings → Music player starts from a preset (Classic, Album, Vinyl, Minimal, Spectrum)
+       and lets you change every part: its order, the cover's shape, colours from the cover, the
+       visualizer's style. Pin it to keep it on the desktop.</p>
+  </section>
+
+  <section id="canopy">
+    <h2>Canopy</h2>
+    <p><kbd>Super+Shift+C</kbd> opens a store for the look of your desktop: Mangrove themes,
+       wallpaper packs, moving wallpapers, icon themes, cursors, fonts and login-screen themes,
+       from the KDE Store, your distro's packages, a picked list or any GitHub repo (paste its
+       link). Fonts show a sample first.</p>
+    <p>The Installed tab updates or removes what Canopy installed. Installs go to your home
+       folder; Settings → Appearance → Install to switches that to the whole system.</p>
+  </section>
+
+  <section id="settings">
+    <h2>Settings</h2>
+    <p><kbd>Super+I</kbd>. The search box at the top finds any setting by name. A few worth knowing:</p>
+    <dl>
+      <dt>Appearance</dt><dd>Theme, wallpapers, fonts, corners, spacing, effects, and "Animate menus".</dd>
+      <dt>Bar</dt><dd>What the bar shows and where, for each screen.</dd>
+      <dt>Windows</dt><dd>Gaps, borders, focus and animations.</dd>
+      <dt>Keybinds</dt><dd>Every key, and your own.</dd>
+      <dt>Apps</dt><dd>Your terminal, browser and file manager, and your own search entries.</dd>
+      <dt>About</dt><dd>Versions, wallpaper credits, Send feedback, the welcome screen again, and
+          Reset: puts the window manager, terminal, fastfetch or every setting back to Mangrove's,
+          with a backup.</dd>
+    </dl>
+  </section>
+
+  <section id="displays">
+    <h2>Displays</h2>
+    <p>Settings → Displays sets each screen's resolution, refresh rate, scale, rotation and
+       position. A change applies at once and undoes itself after a few seconds unless you press
+       <strong>Keep</strong>, so a screen that goes black comes back by itself.</p>
+  </section>
+
+  <section id="updates">
+    <h2>Updates and snapshots</h2>
+    <p>Type <code>!u</code> in search, or use the Update menu. On btrfs a snapshot is taken before
+       every update. If an update breaks something, restart and pick the snapshot from before it
+       in the boot menu (UEFI with Limine), then roll back:</p>
+    <pre>sudo snapper rollback</pre>
+    <p>Mango is patched for Mangrove's animations. When mango updates, the patches are built again
+       in the background; until then the plain mango runs.</p>
+  </section>
+
+  <section id="config">
+    <h2>Your own config</h2>
+    <p>The window manager's config is plain text in <code>~/.config/mango/cfg/</code>:
+       <code>keybinds.conf</code>, <code>rules.conf</code>, <code>autostart.conf</code> and the
+       rest. Edit them and press <kbd>Super+Shift+R</kbd> to reload. Mangrove's own settings live
+       in <code>~/.config/quickshell/mangrove/data/settings.json</code>; the settings app writes it
+       for you.</p>
+    <p>When mango renames its settings in an update, Mangrove translates yours before mango
+       starts, and turns off any line mango still rejects, with a note in
+       <code>~/.local/state/mangrove/doctor.log</code>. You get a notification saying what changed.</p>
+  </section>
+
+  <section id="fixing">
+    <h2>Fixing things</h2>
+    <dl>
+      <dt>The bar is gone</dt>
+      <dd>Open a terminal (<kbd>Super+T</kbd>) and start the shell again:
+        <pre>pkill -x qs; qs -c mangrove &amp; disown</pre>
+        Its log, for a report: <code>qs log -c mangrove | tail -40</code>.</dd>
+      <dt>Keys stopped working after an update</dt>
+      <dd>See <code>~/.local/state/mangrove/doctor.log</code>, or Settings → About → Reset → Window
+          manager config.</dd>
+      <dt>Apps have the wrong colours</dt>
+      <dd>Pick the theme again; it renders every app's colours anew. Some apps need a restart.</dd>
+      <dt>The login screen fails</dt>
+      <dd><kbd>Ctrl+Alt+F2</kbd>, log in, then
+          <code>~/.config/quickshell/mangrove/scripts/greeter-install disable</code> and restart.</dd>
+      <dt>Anything else</dt>
+      <dd>Type <em>feedback</em> in search: it opens a filled-in report with your system's details
+          (your names and addresses taken out) that you read before sending. More in
+          <a href="install.html#trouble">install help</a>.</dd>
+    </dl>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <dl>
+      <dt>Is it a distro?</dt>
+      <dd>It's Arch with a desktop on top: mango, a shell written in Quickshell, and the config
+          that ties them together. Your packages, the AUR and the Arch wiki all work as usual.</dd>
+      <dt>Can I use my own apps?</dt>
+      <dd>Yes: any Wayland or X11 app. Settings → Apps picks the terminal, browser and file manager
+          Mangrove opens.</dd>
+      <dt>Does Mangrove send anything anywhere?</dt>
+      <dd>No. Feedback only opens a page in your browser, and you decide whether to send it. The
+          weather widget asks wttr.in, and Canopy asks the stores you browse.</dd>
+      <dt>How do I take it off?</dt>
+      <dd><a href="install.html#uninstall">Uninstalling</a> puts your old config back.</dd>
+    </dl>
+  </section>
+
+  <p class="edit quiet">These docs are a wiki: anyone can improve them.
+    <a href="https://github.com/mangrove-root/mangrove-root.github.io/edit/main/docs.html">Edit this page on GitHub</a>
+    and send the change; or <a href="https://github.com/mangrove-root/mangrove/issues">ask a question</a>.</p>
+</main>
+
+<footer>
+  <p>Mangrove is GPL-3.0; not affiliated with Arch Linux. Visits are counted with
+     <a href="https://www.goatcounter.com">GoatCounter</a>: no cookies, and nothing that identifies you is kept.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

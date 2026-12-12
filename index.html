@@ -11,6 +11,12 @@
 </head>
 <body class="theme-rose-pine-moon">
 <main>
+  <nav class="topnav">
+    <a class="home" href="./">mangrove</a>
+    <a href="install.html">install</a>
+    <a href="docs.html">docs</a>
+    <a href="https://github.com/mangrove-root/mangrove/issues">feedback</a>
+  </nav>
 
   <header>
     <!-- the name in the theme's accent colour: the PNG is a stencil, see .wordmark in style.css -->
@@ -31,9 +37,11 @@
 
   <!-- The theme buttons swap the screenshot and recolour the page (script at the bottom). -->
   <figure class="hero">
-    <img id="shot" src="img/theme-rose-pine-moon.webp" alt="The Mangrove desktop in Rosé Pine Moon, with the Mangrove menu open" width="1920" height="1080">
+    <img id="shot" src="img/theme-rose-pine-moon.webp" alt="The Mangrove desktop in Rosé Pine Moon, with the Mangrove menu open over a terminal and btop" width="1920" height="1080">
     <figcaption class="themes">
       <button class="picked" data-theme="rose-pine-moon">rosé pine moon</button>
+      <button data-theme="neutral">neutral</button>
+      <button data-theme="mono">black and white</button>
       <button data-theme="everforest">everforest</button>
       <button data-theme="catppuccin-mocha">catppuccin mocha</button>
       <button data-theme="nord">nord</button>
@@ -158,11 +166,15 @@
     <h2>Screenshots</h2>
     <div class="gallery">
       <figure>
+        <a href="img/hello.webp"><img src="img/hello-crop.webp" alt="The welcome screen at the first login" width="1200" height="750" loading="lazy"></a>
+        <figcaption>Welcome screen</figcaption>
+      </figure>
+      <figure>
         <a href="img/launcher.webp"><img src="img/launcher-crop.webp" alt="The search box" width="960" height="600" loading="lazy"></a>
         <figcaption>Search</figcaption>
       </figure>
       <figure>
-        <a href="img/settings.webp"><img src="img/settings-crop.webp" alt="The settings app" width="1200" height="750" loading="lazy"></a>
+        <a href="img/settings.webp"><img src="img/settings-crop.webp" alt="The settings app on Appearance" width="1200" height="750" loading="lazy"></a>
         <figcaption>Settings</figcaption>
       </figure>
       <figure>
@@ -170,12 +182,20 @@
         <figcaption>Notifications</figcaption>
       </figure>
       <figure>
-        <a href="img/player.webp"><img src="img/player-crop.webp" alt="The music player under the bar, with clock, calendar, weather, system and visualizer widgets" width="960" height="600" loading="lazy"></a>
+        <a href="img/player.webp"><img src="img/player-crop.webp" alt="The music player under the bar, with clock and calendar widgets" width="960" height="600" loading="lazy"></a>
         <figcaption>Player and widgets</figcaption>
       </figure>
       <figure>
         <a href="img/canopy.webp"><img src="img/canopy-crop.webp" alt="Canopy showing font samples" width="1200" height="750" loading="lazy"></a>
         <figcaption>Canopy</figcaption>
+      </figure>
+      <figure>
+        <a href="img/themes.webp"><img src="img/themes-crop.webp" alt="The theme switcher" width="1200" height="750" loading="lazy"></a>
+        <figcaption>Themes</figcaption>
+      </figure>
+      <figure>
+        <a href="img/keybinds.webp"><img src="img/keybinds-crop.webp" alt="Every key, searchable" width="960" height="600" loading="lazy"></a>
+        <figcaption>Keys</figcaption>
       </figure>
       <figure>
         <a href="img/switcher.webp"><img src="img/switcher-crop.webp" alt="The window switcher" width="960" height="600" loading="lazy"></a>
@@ -230,6 +250,9 @@
        supported.</p>
     <p class="quiet">64-bit PC, UEFI or BIOS, 20 GB of disk, internet.</p>
 
+    <p><a href="install.html">Install help</a> has every step, every option and what to do when
+       something goes wrong; the <a href="docs.html">docs</a> cover the desktop itself.</p>
+
     <h3>Feedback</h3>
     <p>On the desktop, open the launcher and type <em>feedback</em>, or go to Settings → About.
        It opens a filled-in issue with a report of your system that you can look over first;
@@ -258,8 +281,9 @@
     and <a href="https://quickshell.org">Quickshell</a>; not affiliated with Arch Linux.
   </p>
   <p>
-    Wallpapers: "River" by single_celled_photography, CC BY-SA 4.0; the Catppuccin cat by
-    daylinmorgan, MIT. Font: Monaspace Neon by GitHub, OFL.
+    Wallpapers in the screenshots: "River" by single_celled_photography, CC BY-SA 4.0; photos by
+    the National Park Service and Ansel Adams's for it, public domain. Font: Monaspace Neon by
+    GitHub, OFL.
   </p>
   <p>
     Visits are counted with <a href="https://www.goatcounter.com">GoatCounter</a>: no cookies,
@@ -267,18 +291,8 @@
   </p>
 </footer>
 
+<script src="site.js"></script>
 <script>
-  // copy buttons: put the command next to them on the clipboard
-  for (const button of document.querySelectorAll("button[data-copy]")) {
-    button.addEventListener("click", () => {
-      navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent).then(() => {
-        button.textContent = "copied";
-        // counted as an event: how many copied the install command
-        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "copy-" + button.dataset.copy, title: "Copied the install command", event: true });
-        setTimeout(() => (button.textContent = "copy"), 1500);
-      });
-    });
-  }
 
   // Theme buttons: show that theme's screenshot and recolour the page (its block in style.css).
   const shot = document.getElementById("shot");

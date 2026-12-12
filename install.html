@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing Mangrove</title>
+<meta name="description" content="How to install Mangrove: on a new machine from the Arch ISO, or on Arch you already have, with every option and what to do when something goes wrong.">
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://mangrove.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="theme-rose-pine-moon">
+<main>
+  <nav class="topnav">
+    <a class="home" href="./">mangrove</a>
+    <a href="install.html" aria-current="page">install</a>
+    <a href="docs.html">docs</a>
+    <a href="https://github.com/mangrove-root/mangrove/issues">feedback</a>
+  </nav>
+
+  <h1>Installing Mangrove</h1>
+  <p class="lead">One file does both: on the Arch live ISO it installs Arch and Mangrove on a disk you
+     pick; on Arch you already have, it adds only the desktop.</p>
+
+  <ul class="toc">
+    <li><a href="#before">Before you start</a></li>
+    <li><a href="#new">On a new machine</a></li>
+    <li><a href="#existing">On Arch you already have</a></li>
+    <li><a href="#options">Options</a></li>
+    <li><a href="#first">The first login</a></li>
+    <li><a href="#uninstall">Uninstalling</a></li>
+    <li><a href="#trouble">When something goes wrong</a></li>
+    <li><a href="#other">Fedora and openSUSE</a></li>
+  </ul>
+
+  <section id="before">
+    <h2>Before you start</h2>
+    <ul>
+      <li>A 64-bit PC, UEFI or BIOS, with 20 GB of disk and an internet connection.</li>
+      <li>Mangrove is a beta (0.1.0-beta.1): it's tested on Arch and CachyOS, in a VM and on real
+          machines, and it will still have rough edges.</li>
+      <li>On a new machine the disk you pick is <strong>erased</strong>. Back up anything on it first.</li>
+    </ul>
+  </section>
+
+  <section id="new">
+    <h2>On a new machine</h2>
+    <ol>
+      <li>Download the <a href="https://archlinux.org/download/">Arch Linux ISO</a> and write it to a
+          USB stick (with <code>dd</code>, Ventoy, balenaEtcher or Rufus in DD mode).</li>
+      <li>Boot from the stick. If your machine has Secure Boot, turn it off in the firmware first:
+          the Arch ISO doesn't start with it on.</li>
+      <li>Get online. A cable works by itself. For Wi-Fi:
+        <pre>iwctl station wlan0 connect "Your network"</pre>
+        <p class="quiet"><code>iwctl device list</code> shows the name if it isn't <code>wlan0</code>.</p></li>
+      <li>Run the installer:
+        <div class="copy">
+          <pre id="cmd-new">curl -fsSL https://mangrove-root.github.io/install.sh | sh</pre>
+          <button type="button" data-copy="cmd-new">copy</button>
+        </div></li>
+      <li>Answer its screens: keyboard, disk, filesystem, kernel, your user name and password,
+          the computer's name, time zone and language. <kbd>Esc</kbd> goes back a screen.</li>
+      <li>The last screen shows everything you picked. Nothing is touched until you type
+          <code>erase</code> there. The install then takes about 5 to 20 minutes, mostly downloads.</li>
+      <li>Restart and take the stick out.</li>
+    </ol>
+    <h3>What you get</h3>
+    <ul>
+      <li><strong>btrfs</strong> (the default) gets snapshots: one before every update, with snapper.
+          On UEFI you can boot into an older one from the boot menu (Limine). The first boot takes a
+          few minutes longer while Limine's snapshot tools are built.</li>
+      <li><strong>ext4</strong> has no snapshots, and boots with systemd-boot (UEFI) or GRUB (BIOS).</li>
+      <li>Drivers that fit your hardware, NVIDIA included, plus audio, Bluetooth and a compressed
+          swap in memory.</li>
+      <li>A quiet boot: no messages scroll past.</li>
+    </ul>
+  </section>
+
+  <section id="existing">
+    <h2>On Arch you already have</h2>
+    <p>Run the same command as your normal user (not root), with sudo set up. It asks for your
+       password when it needs it.</p>
+    <div class="copy">
+      <pre id="cmd-existing">curl -fsSL https://mangrove-root.github.io/install.sh | sh</pre>
+      <button type="button" data-copy="cmd-existing">copy</button>
+    </div>
+    <p>It installs mango, Quickshell and the apps Mangrove uses, builds the patched mango, and
+       sets up your theme. Before it changes any config of yours it keeps a backup, which
+       <a href="#uninstall">uninstalling</a> puts back.</p>
+    <p>It asks:</p>
+    <dl>
+      <dt>Keyboard</dt>
+      <dd>Your layout, for the desktop and the login screen.</dd>
+      <dt>Login screen</dt>
+      <dd>Keep the one you have (the default), Mangrove's own, or SDDM in Mangrove's colours.</dd>
+      <dt>Moving wallpapers</dt>
+      <dd>Whether to install what videos, GIFs and web-page wallpapers need. Without it they show
+          as a still picture.</dd>
+      <dt>Curated wallpapers</dt>
+      <dd>Whether to fetch every theme's wallpapers now. Mangrove only ships the ones it may share
+          (Rosé Pine Moon, Neutral and Black and White); the rest are fetched for your own use,
+          now or when you first pick a theme.</dd>
+      <dt>NVIDIA</dt>
+      <dd>Only on a machine with an NVIDIA card: the open driver, the legacy one, or none.</dd>
+    </dl>
+    <p>Then log out and pick <strong>Mango</strong> at the login screen.</p>
+  </section>
+
+  <section id="options">
+    <h2>Options</h2>
+    <p>With the curl command, options go after <code>sh -s --</code>:</p>
+    <pre>curl -fsSL https://mangrove-root.github.io/install.sh | sh -s -- --greeter sddm</pre>
+    <p>With the file, after its name: <code>bash mangrove-install.run --yes --keyboard se</code>.</p>
+    <table class="list">
+      <tr><td><code>--yes</code></td><td>take the default answers and don't ask</td></tr>
+      <tr><td><code>--keyboard LAYOUT</code></td><td>keyboard layout, such as <code>se</code> or <code>us</code></td></tr>
+      <tr><td><code>--greeter mangrove</code></td><td>Mangrove's login screen, replacing the one in use</td></tr>
+      <tr><td><code>--greeter sddm</code></td><td>SDDM with where_is_my_sddm_theme, in Mangrove's colours</td></tr>
+      <tr><td><code>--no-greeter</code></td><td>leave the login manager as it is</td></tr>
+      <tr><td><code>--live-wallpapers</code></td><td>install what moving wallpapers need (the default)</td></tr>
+      <tr><td><code>--no-live-wallpapers</code></td><td>leave that out: they show as a still</td></tr>
+      <tr><td><code>--curated-wallpapers</code></td><td>fetch every theme's wallpapers now (the default)</td></tr>
+      <tr><td><code>--no-curated-wallpapers</code></td><td>fetch them when a theme is first picked</td></tr>
+      <tr><td><code>--nvidia open|legacy|none</code></td><td>the NVIDIA driver; the default fits your card</td></tr>
+      <tr><td><code>--uninstall</code></td><td>take Mangrove off again</td></tr>
+    </table>
+  </section>
+
+  <section id="first">
+    <h2>The first login</h2>
+    <p>A welcome screen picks a look with you and shows the keys that matter. You can open it
+       again from search ("Welcome to Mangrove") or Settings → About.</p>
+    <table class="list keys">
+      <tr><td><kbd>Super+Space</kbd></td><td>search: apps, settings, files, maths</td></tr>
+      <tr><td><kbd>Super+T</kbd></td><td>terminal</td></tr>
+      <tr><td><kbd>Super+I</kbd></td><td>settings</td></tr>
+      <tr><td><kbd>Super+-</kbd></td><td>every key</td></tr>
+    </table>
+    <p>More in the <a href="docs.html">docs</a>.</p>
+  </section>
+
+  <section id="uninstall">
+    <h2>Uninstalling</h2>
+    <pre>curl -fsSL https://mangrove-root.github.io/install.sh | sh -s -- --uninstall</pre>
+    <p>This puts back the config it backed up and the login manager you had, removes Mangrove's
+       own files and the packages the installer added. It only runs for a user the installer set up.</p>
+  </section>
+
+  <section id="trouble">
+    <h2>When something goes wrong</h2>
+    <p>Every problem below is worth <a href="https://github.com/mangrove-root/mangrove/issues">a
+       report</a>. On the desktop, type <em>feedback</em> in search: it attaches a report of your
+       system with your names and addresses taken out.</p>
+
+    <h3>The installer stopped with an error</h3>
+    <p>Its log is <code>~/.local/state/mangrove/install.log</code> on an existing system, and
+       <code>/tmp/mangrove-install.log</code> on the live ISO. On an existing system you can fix
+       the cause and run it again.</p>
+
+    <h3>"signature is invalid" or "corrupted package" from pacman</h3>
+    <p>Usually one mirror serving an old file. Move another mirror to the top of
+       <code>/etc/pacman.d/mirrorlist</code>, then <code>sudo pacman -Syy</code> and run the
+       installer again. If the clock is wrong, <code>sudo timedatectl set-ntp true</code> first.</p>
+
+    <h3>The login screen doesn't come up</h3>
+    <p>Press <kbd>Ctrl+Alt+F2</kbd>, log in on the text screen, and switch back to the old login
+       manager:</p>
+    <pre>~/.config/quickshell/mangrove/scripts/greeter-install disable
+sudo reboot</pre>
+    <p class="quiet">For SDDM it's <code>greeter-install sddm-disable</code>.</p>
+
+    <h3>After logging in there's only a wallpaper, or nothing</h3>
+    <p>The first login takes a little longer. If the bar never appears, open a terminal with
+       <kbd>Super+T</kbd> (or <kbd>Ctrl+Alt+F2</kbd>) and look at the shell's log:</p>
+    <pre>qs log -c mangrove | tail -40</pre>
+    <p>"Quickshell was built against Qt …" means Arch updated Qt before the quickshell package
+       was rebuilt; that can crash the shell. An update a day or two later fixes it.</p>
+
+    <h3>Keys or windows act strangely after a mango update</h3>
+    <p>Mangrove fixes its mango config each time mango starts: renamed settings are translated
+       and a line mango rejects is turned off with a note. What it changed is in
+       <code>~/.local/state/mangrove/doctor.log</code>. Settings → About → Reset puts the window
+       manager config back to Mangrove's, with a backup.</p>
+
+    <h3>A theme is greyed out</h3>
+    <p>Its wallpapers aren't downloaded yet. Click it, with internet, and it fetches them.</p>
+
+    <h3>NVIDIA: a black screen or no login</h3>
+    <p>Run the installer again from <kbd>Ctrl+Alt+F2</kbd> with another driver, for example
+       <code>--nvidia legacy</code> for older cards.</p>
+  </section>
+
+  <section id="other">
+    <h2>Fedora and openSUSE</h2>
+    <p>The same file installs on Fedora (mango from Terra, Quickshell from COPR) and openSUSE
+       Tumbleweed (from the Build Service), but those are untested so far: expect rough edges,
+       and please report them. Debian and Ubuntu have no mango package, so they aren't supported.</p>
+  </section>
+
+  <p class="edit quiet">This page is a wiki: anyone can improve it.
+    <a href="https://github.com/mangrove-root/mangrove-root.github.io/edit/main/install.html">Edit it on GitHub</a>.</p>
+</main>
+
+<footer>
+  <p>Mangrove is GPL-3.0; not affiliated with Arch Linux. Visits are counted with
+     <a href="https://www.goatcounter.com">GoatCounter</a>: no cookies, and nothing that identifies you is kept.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
